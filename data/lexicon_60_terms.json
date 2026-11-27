@@ -1,0 +1,368 @@
+{
+  "kinematics_and_physics": [
+    {
+      "term": "Release Velocity Vector",
+      "symbol_units": "v = [v_x, v_y, v_z] (m/s or km/h)",
+      "definition": "The instantaneous 3D linear velocity vector of the ball at the exact temporal frame of release from the bowler's hand.",
+      "canonical_source": "Worthington et al., Sports Biomechanics / Journal of Sports Sciences (Fast bowling release mechanics)"
+    },
+    {
+      "term": "Release Point Coordinate",
+      "symbol_units": "(x, y, z) in meters relative to bowling crease stumps",
+      "definition": "The spatial origin coordinates of the ball center at release, measured relative to the center stump on the bowling popping crease.",
+      "canonical_source": "Ferdinands et al., Sports Biomechanics"
+    },
+    {
+      "term": "Aerodynamic Drag Coefficient",
+      "symbol_units": "C_d (dimensionless, typically 0.20 - 0.55)",
+      "definition": "A dimensionless coefficient quantifying air resistance opposing the ball trajectory as a function of Reynolds number (Re).",
+      "canonical_source": "Mehta, R. D., Sports Engineering / Annual Review of Fluid Mechanics (Aerodynamics of cricket ball swing)"
+    },
+    {
+      "term": "Magnus Force Vector",
+      "symbol_units": "F_M = (1/2) * C_L * rho * A * v^2 (Newtons)",
+      "definition": "The aerodynamic lift/side force perpendicular to the velocity vector and spin axis resulting from differential surface air pressure.",
+      "canonical_source": "Mehta, R. D., Nature / Sports Engineering"
+    },
+    {
+      "term": "Seam Orientation Angle",
+      "symbol_units": "theta (degrees or radians relative to progression plane)",
+      "definition": "The geometric tilt angle of the raised primary seam relative to the instantaneous plane of motion prior to bounce impact.",
+      "canonical_source": "Barton, L., Journal of Sports Sciences"
+    },
+    {
+      "term": "Pre-Pitch Aerodynamic Deviation",
+      "symbol_units": "delta_y (centimeters or meters)",
+      "definition": "The lateral drift/deviation of the ball trajectory off a ballistic parabolic flight path before impacting the pitch surface.",
+      "canonical_source": "Sayers & Hill, Sports Engineering"
+    },
+    {
+      "term": "Pitch Impact Coordinate",
+      "symbol_units": "(x_p, y_p) in meters along the 22-yard pitch",
+      "definition": "The 2D spatial intersection point where the ball boundary makes first physical contact with the pitch surface.",
+      "canonical_source": "Hawk-Eye Innovations Technical Whitepapers / IEEE CVPR Sports Tracking"
+    },
+    {
+      "term": "Normal Coefficient of Restitution",
+      "symbol_units": "e_n = -v_z2 / v_z1 (dimensionless, 0.40 - 0.70)",
+      "definition": "The ratio of normal rebound velocity to normal incident velocity across pitch impact, determining vertical bounce.",
+      "canonical_source": "Cross, R., American Journal of Physics (Physics of ball bouncing and turf dynamics)"
+    },
+    {
+      "term": "Tangential Friction Coefficient",
+      "symbol_units": "mu (dimensionless, 0.20 - 0.50)",
+      "definition": "The ratio of friction force along the turf surface to normal impact force, governing skid, spin grip, and forward speed loss.",
+      "canonical_source": "Cross, R., Sports Engineering"
+    },
+    {
+      "term": "Post-Pitch Seam Deviation",
+      "symbol_units": "alpha_seam (degrees deflection)",
+      "definition": "The lateral angular deflection off the pitch caused by non-zero seam orientation impacting the turf and altering the contact plane.",
+      "canonical_source": "James, Goodwill & Haake, Sports Engineering"
+    },
+    {
+      "term": "Post-Pitch Spin Deviation",
+      "symbol_units": "alpha_spin (degrees break angle)",
+      "definition": "The angular trajectory deviation post-bounce driven by the transfer of angular momentum (spin rate omega) to linear momentum via pitch friction.",
+      "canonical_source": "Cross, R., Physics of Sports"
+    },
+    {
+      "term": "Optic Frame Rate Acquisition",
+      "symbol_units": "FPS (Hz, typically 300 - 340 Hz)",
+      "definition": "The high-speed temporal sampling frequency of synchronized high-resolution tracking cameras measuring sub-millimeter positional trajectories.",
+      "canonical_source": "Hawk-Eye Optical Calibration Standards (Ball tracking broadcast architecture)"
+    },
+    {
+      "term": "Beehive Vertical Intercept Coordinate",
+      "symbol_units": "(x_b, z_b) in meters at batter's popping crease plane",
+      "definition": "The 2D spatial coordinates of the ball center intersecting the vertical plane situated at the batter's batting crease.",
+      "canonical_source": "CricViz / Hawk-Eye Ball Tracking Analytics"
+    },
+    {
+      "term": "Wagon Wheel Trajectory Vector",
+      "symbol_units": "(r, phi) polar coordinate (meters, degrees)",
+      "definition": "The 2D vector indicating shot direction angle and boundary displacement distance of batted balls across the ground plane.",
+      "canonical_source": "ESPNcricinfo Analytics / Opta Sports Technical Data"
+    },
+    {
+      "term": "Stump-Line Projection",
+      "symbol_units": "Binary indicator / Margin distance (cm to stump edge)",
+      "definition": "The polynomial-extrapolated trajectory arc determining whether the ball center would intersect the vertical plane defined by the three stumps.",
+      "canonical_source": "ICC DRS Protocols (Decision Review System Technical Specification)"
+    },
+    {
+      "term": "Dip Acceleration Gradient",
+      "symbol_units": "a_dip (m/s^2 downwards exceeding gravity g)",
+      "definition": "The negative vertical acceleration induced by top-spin Magnus pressure causing the ball to dip earlier and steeper than a pure vacuum parabola.",
+      "canonical_source": "Mehta, R. D., Annual Review of Fluid Mechanics"
+    },
+    {
+      "term": "Rotational Spin Rate",
+      "symbol_units": "omega (Revolutions Per Minute - RPM or rad/s)",
+      "definition": "The angular velocity of the ball about its instantaneous rotational axis measured immediately after release.",
+      "canonical_source": "Justham et al., Sports Engineering (Measuring spin rates using smart-ball sensors)"
+    },
+    {
+      "term": "Trajectory Curvature Derivative",
+      "symbol_units": "kappa' = d(kappa)/ds (1/m^2)",
+      "definition": "The spatial derivative of path curvature along trajectory arc length s, representing the onset and sharpness of late swing.",
+      "canonical_source": "Sayers, A. T., Sports Engineering"
+    },
+    {
+      "term": "Barycentric Crease Displacement",
+      "symbol_units": "Delta_CM (meters from popping crease)",
+      "definition": "The biomechanical displacement of the batter's center of mass relative to the popping crease during the downswing impact phase.",
+      "canonical_source": "Stretch et al., Journal of Sports Sciences"
+    },
+    {
+      "term": "Pitch Surface Hardness Index",
+      "symbol_units": "Clegg Impact Value (CIV / gravities g)",
+      "definition": "The peak deceleration measurement using a Clegg impact soil tester quantifying compaction and resilience of the clay-soil pitch.",
+      "canonical_source": "Baker, S. W., Journal of Turfgrass Science / Sports Turf Research Institute (STRI)"
+    }
+  ],
+  "probabilistic_and_match_valuation": [
+    {
+      "term": "Win Probability Added",
+      "symbol_units": "WPA in [-1.0, 1.0]",
+      "definition": "The change in win expectancy from ball state S_t to state S_{t+1}: WPA = P(Win | S_{t+1}) - P(Win | S_t).",
+      "canonical_source": "Carter & Machol (Operations Research); Stern (Journal of the Operational Research Society)"
+    },
+    {
+      "term": "Markov State Transition Matrix",
+      "symbol_units": "P_ij = P(S_{t+1} = j | S_t = i)",
+      "definition": "A stochastic transition matrix defining state-to-state transition probabilities parameterized by (runs required, balls left, wickets down).",
+      "canonical_source": "Preston & Thomas, Journal of the Operational Research Society"
+    },
+    {
+      "term": "Duckworth-Lewis-Stern Resource Decay",
+      "symbol_units": "Z(u, w) = Z_0(w) * [1 - exp(-b(w) * u)] (Percentage)",
+      "definition": "The non-linear exponential function modeling remaining run production capacity given u remaining overs and w fallen wickets.",
+      "canonical_source": "Duckworth & Lewis, Journal of the Operational Research Society (1998); Stern (2016)"
+    },
+    {
+      "term": "DLS Decay Curvature Parameter",
+      "symbol_units": "b(w) (dimensionless rate parameter)",
+      "definition": "The exponential decay constant governing how rapidly scoring potential depletes as overs expire, parameterized by wickets down w.",
+      "canonical_source": "Duckworth & Lewis, Applied Statistics / JORS"
+    },
+    {
+      "term": "Leverage Index",
+      "symbol_units": "LI >= 0 (dimensionless, mean = 1.0)",
+      "definition": "The standard deviation or swing potential of win expectancy on a specific delivery relative to the game average delivery: LI = Delta_WPA_max / E[Delta_WPA].",
+      "canonical_source": "Tango, Lichtman & Dolphin (The Book); adapted to T20 by Kimber & CricViz"
+    },
+    {
+      "term": "Expected Runs",
+      "symbol_units": "xR (runs on delivery in [0, 6])",
+      "definition": "The conditional expectation of run yield on a delivery given trajectory, pitch coordinates, batter handedness, and field positions.",
+      "canonical_source": "Davis, Perera & Swartz, Journal of Sports Analytics"
+    },
+    {
+      "term": "Expected Wickets",
+      "symbol_units": "xW (probability in [0.0, 1.0])",
+      "definition": "The conditional probability of a dismissal occurring on a delivery conditioned on delivery line, length, movement, and batter shot control.",
+      "canonical_source": "Perera, Davis & Swartz, International Journal of Forecasting"
+    },
+    {
+      "term": "True Strike Rate",
+      "symbol_units": "TSR (runs per 100 balls adjusted, +/- baseline)",
+      "definition": "A batter's strike rate adjusted by subtracting the expected strike rate of an average player facing the identical balls across match phase and pitch conditions.",
+      "canonical_source": "CricViz Metrics Whitepaper / ESPNcricinfo Smart Stats"
+    },
+    {
+      "term": "True Economy Rate",
+      "symbol_units": "TER (runs per over adjusted, +/- baseline)",
+      "definition": "A bowler's economy rate normalized against the baseline scoring rate expected in the specific match phase (Powerplay, Middle, Death overs).",
+      "canonical_source": "CricViz Metrics Whitepaper / ESPNcricinfo Smart Stats"
+    },
+    {
+      "term": "Dot-Ball Pressure Hazard Rate",
+      "symbol_units": "h(t | k) = lim(dt->0) P(Dismissal in [t, t+dt] | Survival to t, k consecutive dots)",
+      "definition": "The instantaneous conditional risk of dismissal or boundary release following k consecutive non-scoring deliveries.",
+      "canonical_source": "Ovens & Bukiet, Operations Research in Sports"
+    },
+    {
+      "term": "Match Impact Index",
+      "symbol_units": "Index score (dimensionless)",
+      "definition": "An empirical valuation index measuring a player's delivery-level performance weighted by game leverage and match win delta.",
+      "canonical_source": "Bhattacharya et al., Journal of Sports Analytics"
+    },
+    {
+      "term": "Batting Win Contribution",
+      "symbol_units": "Sum(WPA_batting) across match innings",
+      "definition": "The net cumulative positive and negative WPA accrued exclusively by a batter across all deliveries faced.",
+      "canonical_source": "Kimber, J., Sloan Sports Analytics Conference / CricViz"
+    },
+    {
+      "term": "Bowling Win Contribution",
+      "symbol_units": "Sum(WPA_bowling) across match overs",
+      "definition": "The net cumulative positive and negative WPA generated by a bowler through wicket probability surges and run-suppression deltas.",
+      "canonical_source": "Kimber, J., Sloan Sports Analytics Conference / CricViz"
+    },
+    {
+      "term": "Required Run Rate Delta",
+      "symbol_units": "Delta_RRR (runs/over shift)",
+      "definition": "The first derivative change in required scoring rate imposed on the chasing team by the outcome of delivery t.",
+      "canonical_source": "Clarke, S. R., Computers & Operations Research (Dynamic modeling of one-day cricket)"
+    },
+    {
+      "term": "Powerplay Resource Consumption",
+      "symbol_units": "Delta_Z_PP (fraction of DLS total resources)",
+      "definition": "The proportion of total match scoring resources expended during mandatory fielding restriction overs (e.g., overs 1-6 in T20).",
+      "canonical_source": "Silva, C. & Swartz, T., New Zealand Journal of Applied Statistics"
+    },
+    {
+      "term": "Death-Overs Leverage Weight",
+      "symbol_units": "w_death (scalar multiplier)",
+      "definition": "Empirical weighting coefficient reflecting the increased volatility of win probability per run scored or conceded in overs 16-20.",
+      "canonical_source": "Swartz, T. B., Journal of Quantitative Analysis in Sports"
+    },
+    {
+      "term": "Survival Probability Function",
+      "symbol_units": "S(t) = P(T > t) in [0.0, 1.0]",
+      "definition": "Non-parametric Kaplan-Meier or Cox proportional hazards estimate that a batter's innings duration T exceeds t deliveries.",
+      "canonical_source": "Kimber & Hansford, Journal of the Royal Statistical Society: Series C"
+    },
+    {
+      "term": "Boundary Expectancy Probability",
+      "symbol_units": "P(4 or 6 | x, y, context) in [0.0, 1.0]",
+      "definition": "Multinomial logistic regression output predicting the probability of an outcome yielding four or six runs.",
+      "canonical_source": "Davis, Perera & Swartz, Journal of Sports Analytics"
+    },
+    {
+      "term": "Run-Out Expectancy Function",
+      "symbol_units": "P(RunOut) in [0.0, 1.0]",
+      "definition": "Probability of dismissal on an attempted run conditioned on distance of hit from wicket, fielder pickup time, and batter running velocity.",
+      "canonical_source": "Perera & Swartz, Journal of Quantitative Analysis in Sports"
+    },
+    {
+      "term": "Context-Neutral Run Valuation",
+      "symbol_units": "V(runs) (scalar points per run value)",
+      "definition": "Linear weights assigning baseline value to scoring events (1s, 2s, 4s, 6s) independently of current game leverage, serving as an unweighted control.",
+      "canonical_source": "Thorn & Palmer (Linear Weights in Baseball); adapted to cricket by Beaudoin & Swartz"
+    }
+  ],
+  "machine_learning_and_spatial_architectures": [
+    {
+      "term": "Spatio-Temporal Graph Neural Network",
+      "symbol_units": "G = (V, E, W_t), GNN layer updates",
+      "definition": "A graph neural network modeling fielders, batters, and ball as dynamic spatial nodes V with time-varying edge adjacency matrices E.",
+      "canonical_source": "Kipf & Welling (ICLR); applied to multi-agent sports tracking in IEEE TPAMI / ACM SIGKDD"
+    },
+    {
+      "term": "Voronoi Field Occupancy Tessellation",
+      "symbol_units": "V(p_i) = {x in R^2 | ||x - p_i|| <= ||x - p_j|| for all j != i}",
+      "definition": "A 2D spatial partitioning of the field where each polygon defines the area closer to fielder i than any other defensive fielder.",
+      "canonical_source": "Kim, J. & Swartz, T., Journal of Quantitative Analysis in Sports"
+    },
+    {
+      "term": "Sequence-to-Sequence Trajectory Transformer",
+      "symbol_units": "Attention(Q, K, V) over time steps t = 1..T",
+      "definition": "An autoregressive multi-head self-attention transformer network predicting spatial coordinate vectors (x, y, z)_{t+1} from historical tracking sequences.",
+      "canonical_source": "Vaswani et al. (NeurIPS); applied to sports tracking in ICCV / CVPR Sports Workshops"
+    },
+    {
+      "term": "Spatial Poisson Point Process",
+      "symbol_units": "lambda(x, y) (intensity function over ground area)",
+      "definition": "A non-homogeneous 2D spatial point process modeling the stochastic intensity and spatial density of boundary hits across the ground.",
+      "canonical_source": "Diggle, P. J., Spatial Point Patterns (Monographs on Statistics and Applied Probability)"
+    },
+    {
+      "term": "Pitch Control Field",
+      "symbol_units": "P(intercept | x, y, t) in [0.0, 1.0]",
+      "definition": "A continuous probability field over ground coordinates (x, y) measuring the probability that the fielding team intercepts the ball before the batting team.",
+      "canonical_source": "Spearman, W., MIT Sloan Sports Analytics Conference (Pitch Control model architecture)"
+    },
+    {
+      "term": "Counterfactual Tactical Simulation Engine",
+      "symbol_units": "E[Outcome | do(Field = F_alt)] via Monte Carlo",
+      "definition": "A structural causal model using Pearl's do-calculus to estimate expected runs under hypothetical interventions in bowling changes or field placements.",
+      "canonical_source": "Pearl, J. (Causality); applied to sports analytics in Machine Learning / ACM KDD"
+    },
+    {
+      "term": "Gated Recurrent Unit Momentum Model",
+      "symbol_units": "h_t = (1 - z_t) * h_{t-1} + z_t * h_tilde_t",
+      "definition": "A recurrent neural network leveraging gating mechanisms to capture non-linear, delivery-to-delivery hidden state momentum shifts.",
+      "canonical_source": "Cho et al. (EMNLP); applied to cricket outcome prediction in IEEE Access"
+    },
+    {
+      "term": "Gradient Boosted Dismissal Classifier",
+      "symbol_units": "XGBoost ensemble F_M(x) = sum(f_m(x))",
+      "definition": "A regularized gradient-boosted decision tree pipeline predicting multi-class delivery outcomes (dot, 1, 2, boundary, dismissal) from feature vectors.",
+      "canonical_source": "Chen & Guestrin (KDD); widely benchmarked in Cricinfo and Journal of Sports Analytics"
+    },
+    {
+      "term": "Hidden Markov Model Bowling Tactics",
+      "symbol_units": "HMM with transition matrix A and emission matrix B",
+      "definition": "A probabilistic model assuming observable delivery characteristics (line/length) are emitted from unobserved strategic states (e.g., attack, containment).",
+      "canonical_source": "Rabiner, L. R., Proceedings of the IEEE"
+    },
+    {
+      "term": "Kinematic Feature Embedding",
+      "symbol_units": "z in R^d (low-dimensional latent space)",
+      "definition": "A dense vector representation derived from dimensional reduction (PCA, t-SNE, or autoencoder) of joint angles and limb velocities in the bowling action.",
+      "canonical_source": "Ferdinands et al., Sports Biomechanics / IEEE Transactions on Biomedical Engineering"
+    },
+    {
+      "term": "Kernel Density Heatmap Estimator",
+      "symbol_units": "f_hat(x, y) = (1 / n*h^2) * sum(K((x-x_i)/h, (y-y_i)/h))",
+      "definition": "A non-parametric 2D kernel density estimator used to model bowler line-and-length concentration and pitch-impact clustering.",
+      "canonical_source": "Silverman, B. W., Density Estimation for Statistics and Data Analysis"
+    },
+    {
+      "term": "Temporal Convolutional Network",
+      "symbol_units": "TCN with dilated causal convolutions",
+      "definition": "A 1D convolutional network with dilated layers that extracts long-range temporal dependencies across an innings without recurrent bottlenecking.",
+      "canonical_source": "Bai, Kolter & Koltun (arXiv:1803.01271)"
+    },
+    {
+      "term": "Dynamic Time Warping Delivery Alignment",
+      "symbol_units": "DTW distance d_DTW(Action_A, Action_B)",
+      "definition": "An algorithm for measuring similarity between two temporal bowling kinematics sequences that vary in speed or duration.",
+      "canonical_source": "Berndt & Clifford (KDD Workshop); applied to sports biomechanics in Journal of Biomechanics"
+    },
+    {
+      "term": "Gaussian Process Trajectory Regression",
+      "symbol_units": "f(x) ~ GP(m(x), k(x, x')) with covariance kernel k",
+      "definition": "A non-parametric Bayesian regression framework modeling 3D ball trajectory curves with analytical predictive uncertainty bands.",
+      "canonical_source": "Rasmussen & Williams, Gaussian Processes for Machine Learning (MIT Press)"
+    },
+    {
+      "term": "Multi-Agent Reinforcement Learning",
+      "symbol_units": "MARL Policy pi_theta(a_t | s_t) for 9 fielders",
+      "definition": "Decentralized partially observable Markov decision process optimizing dynamic fielding alignments to minimize batter run expectation.",
+      "canonical_source": "Littman, M. L. (ICML); applied in AI in Sports (IJCAI / AAAI)"
+    },
+    {
+      "term": "Hierarchical Self-Attention Network",
+      "symbol_units": "Attention weights across: Ball -> Over -> Innings",
+      "definition": "A tiered neural network aggregating ball-level tracking vectors into over-level embeddings, and over-level embeddings into innings-level states.",
+      "canonical_source": "Yang et al., NAACL (Hierarchical Attention Networks)"
+    },
+    {
+      "term": "Bivariate Ground Shot Estimator",
+      "symbol_units": "KDE f(r, theta) on polar coordinates",
+      "definition": "Continuous probabilistic estimation of shot direction and boundary clearance probability over circular ground geometry.",
+      "canonical_source": "Swartz, T. B., Journal of Quantitative Analysis in Sports"
+    },
+    {
+      "term": "Multi-Class Cross-Entropy Loss",
+      "symbol_units": "L = - sum(y_c * log(p_c)) for c in Dismissal Modes",
+      "definition": "Loss function optimizing neural network classifiers predicting the categorical mode of dismissal (bowled, caught, LBW, run-out).",
+      "canonical_source": "Goodfellow, Bengio & Courville, Deep Learning (MIT Press)"
+    },
+    {
+      "term": "Recurrent State-Space Model",
+      "symbol_units": "RSSM with deterministic state h_t and stochastic state s_t",
+      "definition": "A world-model architecture capturing partially observable match progression and predicting future trajectory transitions.",
+      "canonical_source": "Hafner et al. (NeurIPS Dreamer architecture)"
+    },
+    {
+      "term": "Variational Autoencoder Trajectory Generation",
+      "symbol_units": "ELBO = E[log p(x|z)] - KL(q(z|x) || p(z))",
+      "definition": "A generative model mapping complex ball tracking curves to a latent distribution z ~ N(0, I) and sampling synthetic trajectories for simulation.",
+      "canonical_source": "Kingma & Welling (ICLR)"
+    }
+  ]
+}
