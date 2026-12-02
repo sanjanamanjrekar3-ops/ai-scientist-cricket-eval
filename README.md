@@ -20,8 +20,8 @@ Rather than casual fan commentary or match trivia, this evaluation targets forma
 We evaluate 40 generated scientific abstracts ($N = 10$ per cell) generated under strict parameters ($\text{temp} = 0.2$, $\text{top\_p} = 0.95$, fixed seeds 42–51):
 * **Cell 1:** OpenAI `gpt-4o` + Unconstrained Baseline Prompt
 * **Cell 2:** OpenAI `gpt-4o` + Expert-Scaffolded Prompt (Ke & Ribeiro A6/D1 design)
-* **Cell 3:** Anthropic `claude-3-5-sonnet` + Unconstrained Baseline Prompt
-* **Cell 4:** Anthropic `claude-3-5-sonnet` + Expert-Scaffolded Prompt
+* **Cell 3:** Meta `Meta-Llama-3.1-70B-Instruct` + Unconstrained Baseline Prompt
+* **Cell 4:** Meta `Meta-Llama-3.1-70B-Instruct` + Expert-Scaffolded Prompt
 
 ---
 
