@@ -1,8 +1,9 @@
 """
-Harness to generate 40 scientific abstracts using GitHub Models:
-- Factor A: Model comparison (gpt-4o vs Meta-Llama-3.1-70B-Instruct)
-- Factor B: Scaffolding (baseline vs scaffolded)
-Fixed parameters: temperature=0.2, top_p=0.95, seeds=42..51
+Live generation harness using Google AI Studio (Official Free API).
+2x2 Factorial Matrix:
+- Factor A: Model Architecture (gemini-1.5-flash vs. gemini-1.5-pro)
+- Factor B: Scaffolding (Baseline vs. Expert-Scaffolded)
+Fixed parameters: temperature=0.2, top_p=0.95, seeds=42..51 (N = 40)
 """
 
 import os
@@ -18,24 +19,24 @@ from prompts import (
 )
 
 OUTPUT_DIR = "results/raw_generations"
-SEEDS = list(range(42, 52))  # 10 runs per condition
+SEEDS = list(range(42, 52))  # 10 runs per cell = 40 total
 
-# GitHub Models standard OpenAI-compatible endpoint
-ENDPOINT = "https://models.inference.ai.azure.com"
-TOKEN = os.environ.get("GITHUB_TOKEN")
+# Official Google AI Studio OpenAI-compatible endpoint
+ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/"
+API_KEY = os.environ.get("GEMINI_API_KEY")
 
-if not TOKEN:
-    print("FATAL ERROR: GITHUB_TOKEN environment variable is not set or empty!")
-    print("Run: export GITHUB_TOKEN=\"ghp_your_actual_token\" before running this script.")
+if not API_KEY:
+    print("ERROR: GEMINI_API_KEY environment variable is missing.")
+    print("Run: export GEMINI_API_KEY=\"AIza...\" before executing.")
     sys.exit(1)
 
 client = OpenAI(
     base_url=ENDPOINT,
-    api_key=TOKEN,
+    api_key=API_KEY
 )
 
-def call_model(model_name: str, system_prompt: str, user_prompt: str, seed: int) -> str:
-    """Call model endpoint with fixed decoding parameters."""
+def call_live_model(model_name: str, system_prompt: str, user_prompt: str, seed: int) -> str:
+    """Dispatches a real HTTP completion call to the live API endpoint."""
     response = client.chat.completions.create(
         model=model_name,
         messages=[
@@ -52,10 +53,10 @@ def run_experiment():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
     conditions = [
-        ("gpt-4o", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gpt-4o", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
-        ("Meta-Llama-3.1-70B-Instruct", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("Meta-Llama-3.1-70B-Instruct", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-1.5-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-1.5-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-1.5-pro", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-1.5-pro", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
     ]
 
     records = []
@@ -65,13 +66,13 @@ def run_experiment():
         print(f"\n[+] Executing Condition: {model_name} | {cond_name}")
         for seed in SEEDS:
             run_id = f"RUN_{run_idx:02d}_{model_name}_{cond_name}_seed{seed}"
-            print(f"  -> Generating {run_id}...")
+            print(f"  -> Calling live endpoint for {run_id}...")
             
             try:
-                abstract = call_model(model_name, sys_p, usr_p, seed)
-                print(f"     Success! ({len(abstract)} characters)")
+                abstract = call_live_model(model_name, sys_p, usr_p, seed)
+                print(f"     [SUCCESS] Received {len(abstract)} characters from API.")
             except Exception as e:
-                print(f"     Error running {run_id}: {type(e).__name__} - {e}")
+                print(f"     [FAILED] {type(e).__name__}: {e}")
                 abstract = f"ERROR: {e}"
 
             record = {
@@ -87,12 +88,12 @@ def run_experiment():
             }
             records.append(record)
             run_idx += 1
-            time.sleep(1)
+            time.sleep(2)  # Respect free tier rate limits
 
     output_path = os.path.join(OUTPUT_DIR, "all_40_generations.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(records, f, indent=2)
-    print(f"\nExecution finished! Saved {len(records)} runs to {output_path}")
+    print(f"\nExperiment complete. Saved 40 live API generations to {output_path}")
 
 if __name__ == "__main__":
     run_experiment()
