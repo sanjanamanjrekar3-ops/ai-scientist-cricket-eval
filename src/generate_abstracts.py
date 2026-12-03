@@ -1,7 +1,7 @@
 """
 Live generation harness using the official Google GenAI SDK.
 2x2 Factorial Matrix:
-- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-3.5-flash)
+- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-3.1-flash-lite)
 - Factor B: Scaffolding (Baseline vs. Expert-Scaffolded)
 Fixed parameters: temperature=0.2, top_p=0.95 (N = 40)
 """
@@ -31,7 +31,7 @@ if not API_KEY:
 
 client = genai.Client(api_key=API_KEY)
 
-def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_retries=4) -> str:
+def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_retries=3) -> str:
     """Dispatches a real HTTP completion call with automatic backoff retry."""
     config = types.GenerateContentConfig(
         system_instruction=system_prompt,
@@ -74,8 +74,8 @@ def run_experiment():
     conditions = [
         ("gemini-3.5-flash-lite", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
         ("gemini-3.5-flash-lite", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
-        ("gemini-3.5-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-3.5-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-3.1-flash-lite", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-3.1-flash-lite", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
     ]
 
     records = []
