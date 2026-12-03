@@ -6,6 +6,7 @@ Fixed parameters: temperature=0.2, top_p=0.95, seeds=42..51
 """
 
 import os
+import sys
 import json
 import time
 from openai import OpenAI
@@ -19,9 +20,14 @@ from prompts import (
 OUTPUT_DIR = "results/raw_generations"
 SEEDS = list(range(42, 52))  # 10 runs per condition
 
-# GitHub Models free endpoint
+# GitHub Models standard OpenAI-compatible endpoint
 ENDPOINT = "https://models.inference.ai.azure.com"
 TOKEN = os.environ.get("GITHUB_TOKEN")
+
+if not TOKEN:
+    print("FATAL ERROR: GITHUB_TOKEN environment variable is not set or empty!")
+    print("Run: export GITHUB_TOKEN=\"ghp_your_actual_token\" before running this script.")
+    sys.exit(1)
 
 client = OpenAI(
     base_url=ENDPOINT,
@@ -63,8 +69,9 @@ def run_experiment():
             
             try:
                 abstract = call_model(model_name, sys_p, usr_p, seed)
+                print(f"     Success! ({len(abstract)} characters)")
             except Exception as e:
-                print(f"     Error running {run_id}: {e}")
+                print(f"     Error running {run_id}: {type(e).__name__} - {e}")
                 abstract = f"ERROR: {e}"
 
             record = {
