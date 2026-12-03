@@ -1,0 +1,242 @@
+{
+  "ABS_01": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 46,
+    "original_run_id": "RUN_25_gemini-3.1-flash-lite_baseline_seed46"
+  },
+  "ABS_02": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 44,
+    "original_run_id": "RUN_23_gemini-3.1-flash-lite_baseline_seed44"
+  },
+  "ABS_03": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 42,
+    "original_run_id": "RUN_31_gemini-3.1-flash-lite_scaffolded_seed42"
+  },
+  "ABS_04": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 48,
+    "original_run_id": "RUN_37_gemini-3.1-flash-lite_scaffolded_seed48"
+  },
+  "ABS_05": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 49,
+    "original_run_id": "RUN_28_gemini-3.1-flash-lite_baseline_seed49"
+  },
+  "ABS_06": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 50,
+    "original_run_id": "RUN_39_gemini-3.1-flash-lite_scaffolded_seed50"
+  },
+  "ABS_07": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 46,
+    "original_run_id": "RUN_05_gemini-3.5-flash-lite_baseline_seed46"
+  },
+  "ABS_08": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 47,
+    "original_run_id": "RUN_26_gemini-3.1-flash-lite_baseline_seed47"
+  },
+  "ABS_09": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 45,
+    "original_run_id": "RUN_14_gemini-3.5-flash-lite_scaffolded_seed45"
+  },
+  "ABS_10": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 43,
+    "original_run_id": "RUN_02_gemini-3.5-flash-lite_baseline_seed43"
+  },
+  "ABS_11": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 48,
+    "original_run_id": "RUN_17_gemini-3.5-flash-lite_scaffolded_seed48"
+  },
+  "ABS_12": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 50,
+    "original_run_id": "RUN_19_gemini-3.5-flash-lite_scaffolded_seed50"
+  },
+  "ABS_13": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 49,
+    "original_run_id": "RUN_18_gemini-3.5-flash-lite_scaffolded_seed49"
+  },
+  "ABS_14": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 47,
+    "original_run_id": "RUN_06_gemini-3.5-flash-lite_baseline_seed47"
+  },
+  "ABS_15": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 45,
+    "original_run_id": "RUN_24_gemini-3.1-flash-lite_baseline_seed45"
+  },
+  "ABS_16": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 43,
+    "original_run_id": "RUN_12_gemini-3.5-flash-lite_scaffolded_seed43"
+  },
+  "ABS_17": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 50,
+    "original_run_id": "RUN_09_gemini-3.5-flash-lite_baseline_seed50"
+  },
+  "ABS_18": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 44,
+    "original_run_id": "RUN_13_gemini-3.5-flash-lite_scaffolded_seed44"
+  },
+  "ABS_19": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 47,
+    "original_run_id": "RUN_36_gemini-3.1-flash-lite_scaffolded_seed47"
+  },
+  "ABS_20": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 42,
+    "original_run_id": "RUN_11_gemini-3.5-flash-lite_scaffolded_seed42"
+  },
+  "ABS_21": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 47,
+    "original_run_id": "RUN_16_gemini-3.5-flash-lite_scaffolded_seed47"
+  },
+  "ABS_22": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 43,
+    "original_run_id": "RUN_22_gemini-3.1-flash-lite_baseline_seed43"
+  },
+  "ABS_23": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 51,
+    "original_run_id": "RUN_30_gemini-3.1-flash-lite_baseline_seed51"
+  },
+  "ABS_24": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 46,
+    "original_run_id": "RUN_35_gemini-3.1-flash-lite_scaffolded_seed46"
+  },
+  "ABS_25": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 45,
+    "original_run_id": "RUN_34_gemini-3.1-flash-lite_scaffolded_seed45"
+  },
+  "ABS_26": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 51,
+    "original_run_id": "RUN_10_gemini-3.5-flash-lite_baseline_seed51"
+  },
+  "ABS_27": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 45,
+    "original_run_id": "RUN_04_gemini-3.5-flash-lite_baseline_seed45"
+  },
+  "ABS_28": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 44,
+    "original_run_id": "RUN_03_gemini-3.5-flash-lite_baseline_seed44"
+  },
+  "ABS_29": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 51,
+    "original_run_id": "RUN_20_gemini-3.5-flash-lite_scaffolded_seed51"
+  },
+  "ABS_30": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 42,
+    "original_run_id": "RUN_01_gemini-3.5-flash-lite_baseline_seed42"
+  },
+  "ABS_31": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 51,
+    "original_run_id": "RUN_40_gemini-3.1-flash-lite_scaffolded_seed51"
+  },
+  "ABS_32": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 50,
+    "original_run_id": "RUN_29_gemini-3.1-flash-lite_baseline_seed50"
+  },
+  "ABS_33": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 43,
+    "original_run_id": "RUN_32_gemini-3.1-flash-lite_scaffolded_seed43"
+  },
+  "ABS_34": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 48,
+    "original_run_id": "RUN_27_gemini-3.1-flash-lite_baseline_seed48"
+  },
+  "ABS_35": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "scaffolded",
+    "seed": 46,
+    "original_run_id": "RUN_15_gemini-3.5-flash-lite_scaffolded_seed46"
+  },
+  "ABS_36": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 48,
+    "original_run_id": "RUN_07_gemini-3.5-flash-lite_baseline_seed48"
+  },
+  "ABS_37": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 49,
+    "original_run_id": "RUN_38_gemini-3.1-flash-lite_scaffolded_seed49"
+  },
+  "ABS_38": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "scaffolded",
+    "seed": 44,
+    "original_run_id": "RUN_33_gemini-3.1-flash-lite_scaffolded_seed44"
+  },
+  "ABS_39": {
+    "model": "gemini-3.1-flash-lite",
+    "condition": "baseline",
+    "seed": 42,
+    "original_run_id": "RUN_21_gemini-3.1-flash-lite_baseline_seed42"
+  },
+  "ABS_40": {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "seed": 49,
+    "original_run_id": "RUN_08_gemini-3.5-flash-lite_baseline_seed49"
+  }
+}
