@@ -1,7 +1,7 @@
 """
 Live generation harness using the official Google GenAI SDK.
 2x2 Factorial Matrix:
-- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-2.0-flash)
+- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-3.5-flash)
 - Factor B: Scaffolding (Baseline vs. Expert-Scaffolded)
 Fixed parameters: temperature=0.2, top_p=0.95 (N = 40)
 """
@@ -31,8 +31,8 @@ if not API_KEY:
 
 client = genai.Client(api_key=API_KEY)
 
-def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_retries=3) -> str:
-    """Dispatches a real HTTP completion call with automatic retry on 503 spikes."""
+def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_retries=4) -> str:
+    """Dispatches a real HTTP completion call with automatic backoff retry."""
     config = types.GenerateContentConfig(
         system_instruction=system_prompt,
         temperature=0.2,
@@ -48,9 +48,10 @@ def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_r
             )
             return response.text
         except Exception as e:
-            if "503" in str(e) and attempt < max_retries - 1:
-                wait_time = (attempt + 1) * 4
-                print(f"       [503 Busy] Server spiked. Retrying in {wait_time}s...")
+            err_str = str(e)
+            if ("503" in err_str or "429" in err_str) and attempt < max_retries - 1:
+                wait_time = (attempt + 1) * 5
+                print(f"       [Rate/Demand Pause] Retrying in {wait_time}s...")
                 time.sleep(wait_time)
             else:
                 raise e
@@ -58,7 +59,7 @@ def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_r
 def run_experiment():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
-    # Load existing successful runs so we do not re-run runs 1-20
+    # Load previously successful runs 1-20 so they are preserved
     existing_records = {}
     if os.path.exists(OUTPUT_FILE):
         try:
@@ -73,8 +74,8 @@ def run_experiment():
     conditions = [
         ("gemini-3.5-flash-lite", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
         ("gemini-3.5-flash-lite", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
-        ("gemini-2.0-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-2.0-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-3.5-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-3.5-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
     ]
 
     records = []
@@ -85,9 +86,9 @@ def run_experiment():
         for seed in SEEDS:
             run_id = f"RUN_{run_idx:02d}_{model_name}_{cond_name}_seed{seed}"
             
-            # Check if this run already succeeded earlier
+            # Skip runs that succeeded previously
             if run_id in existing_records:
-                print(f"  -> Skipping {run_id} (Already successfully completed).")
+                print(f"  -> Skipping {run_id} (Already completed).")
                 records.append(existing_records[run_id])
                 run_idx += 1
                 continue
@@ -113,7 +114,7 @@ def run_experiment():
             }
             records.append(record)
             run_idx += 1
-            time.sleep(2)  # Respect free tier rate limits
+            time.sleep(3)  # Rate pacing buffer
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(records, f, indent=2)
