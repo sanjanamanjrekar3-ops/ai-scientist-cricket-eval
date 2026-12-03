@@ -1,7 +1,7 @@
 """
 Live generation harness using the official Google GenAI SDK.
 2x2 Factorial Matrix:
-- Factor A: Model Architecture (gemini-2.5-flash vs. gemini-2.5-pro)
+- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-3.8-flash)
 - Factor B: Scaffolding (Baseline vs. Expert-Scaffolded)
 Fixed parameters: temperature=0.2, top_p=0.95 (N = 40)
 """
@@ -49,10 +49,10 @@ def run_experiment():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
     conditions = [
-        ("gemini-2.5-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-2.5-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
-        ("gemini-2.5-pro", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-2.5-pro", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-3.5-flash-lite", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-3.5-flash-lite", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-3.8-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-3.8-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
     ]
 
     records = []
