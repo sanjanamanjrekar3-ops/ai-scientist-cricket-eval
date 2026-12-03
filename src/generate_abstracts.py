@@ -1,7 +1,7 @@
 """
 Live generation harness using the official Google GenAI SDK.
 2x2 Factorial Matrix:
-- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-3.8-flash)
+- Factor A: Model Architecture (gemini-3.5-flash-lite vs. gemini-2.0-flash)
 - Factor B: Scaffolding (Baseline vs. Expert-Scaffolded)
 Fixed parameters: temperature=0.2, top_p=0.95 (N = 40)
 """
@@ -20,6 +20,7 @@ from prompts import (
 )
 
 OUTPUT_DIR = "results/raw_generations"
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "all_40_generations.json")
 SEEDS = list(range(42, 52))  # 10 runs per cell = 40 total
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -30,29 +31,50 @@ if not API_KEY:
 
 client = genai.Client(api_key=API_KEY)
 
-def call_live_model(model_name: str, system_prompt: str, user_prompt: str) -> str:
-    """Dispatches a real HTTP completion call to the live Gemini API endpoint."""
+def call_live_model(model_name: str, system_prompt: str, user_prompt: str, max_retries=3) -> str:
+    """Dispatches a real HTTP completion call with automatic retry on 503 spikes."""
     config = types.GenerateContentConfig(
         system_instruction=system_prompt,
         temperature=0.2,
         top_p=0.95,
         max_output_tokens=1000,
     )
-    response = client.models.generate_content(
-        model=model_name,
-        contents=user_prompt,
-        config=config,
-    )
-    return response.text
+    for attempt in range(max_retries):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=user_prompt,
+                config=config,
+            )
+            return response.text
+        except Exception as e:
+            if "503" in str(e) and attempt < max_retries - 1:
+                wait_time = (attempt + 1) * 4
+                print(f"       [503 Busy] Server spiked. Retrying in {wait_time}s...")
+                time.sleep(wait_time)
+            else:
+                raise e
 
 def run_experiment():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
+    # Load existing successful runs so we do not re-run runs 1-20
+    existing_records = {}
+    if os.path.exists(OUTPUT_FILE):
+        try:
+            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+                prev_data = json.load(f)
+                for rec in prev_data:
+                    if not rec.get("generated_text", "").startswith("ERROR:"):
+                        existing_records[rec["run_id"]] = rec
+        except Exception:
+            pass
+
     conditions = [
         ("gemini-3.5-flash-lite", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
         ("gemini-3.5-flash-lite", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
-        ("gemini-3.8-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-3.8-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-2.0-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-2.0-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
     ]
 
     records = []
@@ -62,8 +84,15 @@ def run_experiment():
         print(f"\n[+] Executing Condition: {model_name} | {cond_name}")
         for seed in SEEDS:
             run_id = f"RUN_{run_idx:02d}_{model_name}_{cond_name}_seed{seed}"
-            print(f"  -> Calling live endpoint for {run_id}...")
             
+            # Check if this run already succeeded earlier
+            if run_id in existing_records:
+                print(f"  -> Skipping {run_id} (Already successfully completed).")
+                records.append(existing_records[run_id])
+                run_idx += 1
+                continue
+
+            print(f"  -> Calling live endpoint for {run_id}...")
             try:
                 abstract = call_live_model(model_name, sys_p, usr_p)
                 print(f"     [SUCCESS] Received {len(abstract)} characters from API.")
@@ -86,10 +115,9 @@ def run_experiment():
             run_idx += 1
             time.sleep(2)  # Respect free tier rate limits
 
-    output_path = os.path.join(OUTPUT_DIR, "all_40_generations.json")
-    with open(output_path, "w", encoding="utf-8") as f:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(records, f, indent=2)
-    print(f"\nExperiment complete. Saved 40 live API generations to {output_path}")
+    print(f"\nExperiment complete. Saved 40 live API generations to {OUTPUT_FILE}")
 
 if __name__ == "__main__":
     run_experiment()
