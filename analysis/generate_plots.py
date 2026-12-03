@@ -18,7 +18,7 @@ def plot_figures(adjudicated_csv_path, unblinding_key_path, output_dir="results/
     with open(unblinding_key_path, "r", encoding="utf-8") as f:
         key = json.load(f)
 
-    df["model"] = df["abstract_id"].map(lambda x: "Gemini 3.5 Flash-Lite" if "flash-lite" in key[x]["model"] else "Gemini 2.0 Flash")
+    df["model"] = df["abstract_id"].map(lambda x: "Gemini 3.5 Flash-Lite" if "3.5" in key[x]["model"] else "Gemini 3.1 Flash-Lite")
     df["condition"] = df["abstract_id"].map(lambda x: "Baseline" if key[x]["condition"] == "baseline" else "Scaffolded")
 
     total_errors = df["E1"] + df["E2"] + df["E3"] + df["E4"]
