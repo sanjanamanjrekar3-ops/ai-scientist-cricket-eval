@@ -1,16 +1,17 @@
 """
-Live generation harness using Google AI Studio (Official Free API).
+Live generation harness using the official Google GenAI SDK.
 2x2 Factorial Matrix:
-- Factor A: Model Architecture (gemini-1.5-flash vs. gemini-1.5-pro)
+- Factor A: Model Architecture (gemini-2.5-flash vs. gemini-2.5-pro)
 - Factor B: Scaffolding (Baseline vs. Expert-Scaffolded)
-Fixed parameters: temperature=0.2, top_p=0.95, seeds=42..51 (N = 40)
+Fixed parameters: temperature=0.2, top_p=0.95 (N = 40)
 """
 
 import os
 import sys
 import json
 import time
-from openai import OpenAI
+from google import genai
+from google.genai import types
 from prompts import (
     BASELINE_SYSTEM_PROMPT,
     BASELINE_USER_PROMPT,
@@ -21,42 +22,38 @@ from prompts import (
 OUTPUT_DIR = "results/raw_generations"
 SEEDS = list(range(42, 52))  # 10 runs per cell = 40 total
 
-# Official Google AI Studio OpenAI-compatible endpoint
-ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/"
 API_KEY = os.environ.get("GEMINI_API_KEY")
 
-if not API_KEY:
-    print("ERROR: GEMINI_API_KEY environment variable is missing.")
-    print("Run: export GEMINI_API_KEY=\"AIza...\" before executing.")
+if not API_KEY or not API_KEY.startswith("AIzaSy"):
+    print("FATAL ERROR: Valid GEMINI_API_KEY starting with 'AIzaSy' is required!")
+    print("Get your official key at: https://aistudio.google.com/app/apikey")
     sys.exit(1)
 
-client = OpenAI(
-    base_url=ENDPOINT,
-    api_key=API_KEY
-)
+client = genai.Client(api_key=API_KEY)
 
-def call_live_model(model_name: str, system_prompt: str, user_prompt: str, seed: int) -> str:
-    """Dispatches a real HTTP completion call to the live API endpoint."""
-    response = client.chat.completions.create(
-        model=model_name,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ],
+def call_live_model(model_name: str, system_prompt: str, user_prompt: str) -> str:
+    """Dispatches a real HTTP completion call to the live Gemini API endpoint."""
+    config = types.GenerateContentConfig(
+        system_instruction=system_prompt,
         temperature=0.2,
         top_p=0.95,
-        seed=seed
+        max_output_tokens=1000,
     )
-    return response.choices[0].message.content
+    response = client.models.generate_content(
+        model=model_name,
+        contents=user_prompt,
+        config=config,
+    )
+    return response.text
 
 def run_experiment():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
     conditions = [
-        ("gemini-1.5-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-1.5-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
-        ("gemini-1.5-pro", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
-        ("gemini-1.5-pro", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-2.5-flash", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-2.5-flash", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
+        ("gemini-2.5-pro", "baseline", BASELINE_SYSTEM_PROMPT, BASELINE_USER_PROMPT),
+        ("gemini-2.5-pro", "scaffolded", SCAFFOLDED_SYSTEM_PROMPT, SCAFFOLDED_USER_PROMPT),
     ]
 
     records = []
@@ -69,7 +66,7 @@ def run_experiment():
             print(f"  -> Calling live endpoint for {run_id}...")
             
             try:
-                abstract = call_live_model(model_name, sys_p, usr_p, seed)
+                abstract = call_live_model(model_name, sys_p, usr_p)
                 print(f"     [SUCCESS] Received {len(abstract)} characters from API.")
             except Exception as e:
                 print(f"     [FAILED] {type(e).__name__}: {e}")
