@@ -24,9 +24,8 @@ SEEDS = list(range(42, 52))  # 10 runs per cell = 40 total
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 
-if not API_KEY or not API_KEY.startswith("AIzaSy"):
-    print("FATAL ERROR: Valid GEMINI_API_KEY starting with 'AIzaSy' is required!")
-    print("Get your official key at: https://aistudio.google.com/app/apikey")
+if not API_KEY:
+    print("FATAL ERROR: GEMINI_API_KEY environment variable is not set!")
     sys.exit(1)
 
 client = genai.Client(api_key=API_KEY)
