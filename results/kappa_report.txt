@@ -1,0 +1,6 @@
+=== PRE-ADJUDICATION INTER-ANNOTATOR AGREEMENT (N=40) ===
+valid_terms  | Exact:  0/40 | Quadratic Weighted Kappa: 0.3267
+E1           | Exact: 23/40 | Binary Kappa: 0.4301 | Quadratic Weighted Kappa: 0.3868
+E2           | Exact: 23/40 | Binary Kappa: 0.3689 | Quadratic Weighted Kappa: 0.3318
+E3           | Exact: 20/40 | Binary Kappa: 0.4180 | Quadratic Weighted Kappa: 0.4667
+E4           | Exact: 36/40 | Binary Kappa: -0.0390 | Quadratic Weighted Kappa: -0.0390
