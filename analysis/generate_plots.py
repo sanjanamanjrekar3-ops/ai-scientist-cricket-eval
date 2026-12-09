@@ -36,7 +36,7 @@ def plot_figures(adjudicated_csv_path, unblinding_key_path, output_dir="results/
     ax = sns.boxplot(
         x="model", y="precision", hue="condition", data=df,
         order=model_order, hue_order=cond_order,
-        palette="Set2", showmeans=True,
+        palette="Set2", showmeans=True, showfliers=False,
         meanprops={"marker": "o", "markerfacecolor": "white", "markeredgecolor": "black"}
     )
     sns.stripplot(
@@ -76,6 +76,7 @@ def plot_figures(adjudicated_csv_path, unblinding_key_path, output_dir="results/
     plt.ylabel("Total Error Occurrences", fontsize=11)
     plt.xlabel("Experimental Configuration", fontsize=11)
     plt.xticks(rotation=0)
+    plt.ylim(0, 36)
     ax2.legend(
         ["E1: Hallucination", "E2: Operational Drift", "E3: Superficial Vagueness", "E4: Logical Contradiction"],
         title="Error Class"
