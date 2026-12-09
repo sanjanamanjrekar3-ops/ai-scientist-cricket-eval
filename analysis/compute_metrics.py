@@ -74,4 +74,5 @@ if __name__ == "__main__":
     import sys
     adj_path = sys.argv[1] if len(sys.argv) > 1 else "results/adjudicated_master.csv"
     key_path = sys.argv[2] if len(sys.argv) > 2 else "data/annotations/unblinding_key.json"
-    print("Script ready for execution once annotations are complete.")
+    np.random.seed(42)
+    run_statistical_analysis(adj_path, key_path)
