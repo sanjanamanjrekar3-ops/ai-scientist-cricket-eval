@@ -12,12 +12,19 @@ gemini-3.1-flash-lite | scaffolded: Mean = 0.7919 [95% CI: 0.7637, 0.8185]
 gemini-3.5-flash-lite | baseline: Mean = 0.8296 [95% CI: 0.7803, 0.8809]
 gemini-3.5-flash-lite | scaffolded: Mean = 0.9325 [95% CI: 0.9014, 0.9648]
 
-=== TWO-WAY ANOVA: MODEL x PROMPT SCAFFOLDING ===
-                         sum_sq    df          F        PR(>F)
-C(model)               0.239849   1.0  59.545812  3.858521e-09
-C(condition)           0.137298   1.0  34.086048  1.142910e-06
-C(model):C(condition)  0.002042   1.0   0.506879  4.810818e-01
-Residual               0.145007  36.0        NaN           NaN
+=== TWO-WAY ANOVA: MODEL x PROMPT SCAFFOLDING (WITH PARTIAL ETA-SQUARED) ===
+                         sum_sq    df          F        PR(>F)  partial_eta_sq
+C(model)               0.239849   1.0  59.545812  3.858521e-09        0.623217
+C(condition)           0.137298   1.0  34.086048  1.142910e-06        0.486346
+C(model):C(condition)  0.002042   1.0   0.506879  4.810818e-01        0.013884
+Residual               0.145007  36.0        NaN           NaN             NaN
 
-=== POST-HOC MANN-WHITNEY U TESTS ===
-Scaffolded vs. Baseline TP: U-statistic = 317.00, p-value = 7.9710e-04
+=== PAIRWISE EFFECT SIZES (COHEN'S d) ===
+Scaffolding vs. Baseline (gemini-3.1-flash-lite): d = 2.3986
+Scaffolding vs. Baseline (gemini-3.5-flash-lite): d = 1.4475
+3.5 vs. 3.1 (Baseline condition):                 d = 2.2866
+3.5 vs. 3.1 (Scaffolded condition):               d = 2.7660
+
+=== POST-HOC MANN-WHITNEY U TESTS (WITH RANK-BISERIAL r) ===
+Scaffolded vs. Baseline TP: U = 317.00, p = 7.9710e-04, rank-biserial r = 0.5850
+Gemini 3.5 vs. 3.1 TP:      U = 363.50, p = 5.0030e-06, rank-biserial r = 0.8175
