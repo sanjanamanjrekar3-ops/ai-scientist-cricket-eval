@@ -1,0 +1,15 @@
+# Private API keys & secrets
+.env
+.env.*
+*.key
+
+# Python virtual environments & temporary cache files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor & Windows junk files
+.vscode/
+.DS_Store
+Thumbs.db
