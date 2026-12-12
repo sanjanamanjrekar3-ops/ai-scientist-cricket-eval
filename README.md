@@ -1,47 +1,127 @@
-# Evaluating AI Scientist Systems in Quantitative Cricket Analytics
+# Evaluating Domain Expertise in AI Scientist Ideation: A Controlled Factorial Study on Quantitative Cricket Kinematics
 
-**Course:** Evaluation of AI Systems (Assessment 2 - Group Research Project)  
-**Theme:** Theme 1: Evaluation of Domain Expertise  
-**Target Domain:** Quantitative Cricket Analytics & Spatio-Temporal Kinematics  
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
----
-
-## 1. Project Overview
-This repository contains the evaluation framework assessing whether autonomous **AI Scientist systems** (based on Sakana AI's architecture) use domain-specific technical terminology correctly when generating research ideas and paper abstracts.
-
-Rather than casual fan commentary or match trivia, this evaluation targets formal, quantitative sports science across three pillars:
-1. **Ball Kinematics & Tracking Physics** (aerodynamic drag, Magnus lift force, seam angle, restitution, release velocity).
-2. **Probabilistic Match Valuation** (Markov-chain Win Probability Added [WPA], Duckworth-Lewis-Stern [DLS] resource decay, Leverage Index).
-3. **Machine Learning & Spatial Architectures** (spatio-temporal GNNs, Voronoi field occupancy tessellations, sequence-to-sequence trajectory transformers).
+**Authors:** Vedant Sanjeev Manjrekar & Omair Shaikh   
+**Institution:** University of Aberdeen, Mumbai Campus  
+**Course / Theme:** YC5003 Assessment 2 — Theme 1: Evaluation of Domain Expertise
 
 ---
 
-## 2. Experimental Architecture (2 × 2 Factorial Matrix)
-We evaluate 40 generated scientific abstracts ($N = 10$ per cell) generated under strict parameters ($\text{temp} = 0.2$, $\text{top\_p} = 0.95$, fixed seeds 42–51):
-* **Cell 1:** OpenAI `gpt-4o` + Unconstrained Baseline Prompt
-* **Cell 2:** OpenAI `gpt-4o` + Expert-Scaffolded Prompt (Ke & Ribeiro A6/D1 design)
-* **Cell 3:** Meta `Meta-Llama-3.1-70B-Instruct` + Unconstrained Baseline Prompt
-* **Cell 4:** Meta `Meta-Llama-3.1-70B-Instruct` + Expert-Scaffolded Prompt
+## Overview
+
+Autonomous "AI Scientist" frameworks increasingly rely on large language models (LLMs) to generate research hypotheses, methodologies, and scientific abstracts. However, fluent academic prose can conceal hallucinated jargon, misapplied mathematical metrics, and physical contradictions.
+
+This repository contains the complete, reproducible experimental pipeline, ground-truth domain benchmark, double-blind annotation records, statistical analysis suite, and publication figures for our controlled **2 × 2 full-factorial evaluation ($N = 40$ abstracts; $n = 10$ per cell)** in **Quantitative Cricket Analytics and Spatio-Temporal Kinematics**:
+
+- **Factor 1 — Model Architecture:** `gemini-3.1-flash-lite` vs. `gemini-3.5-flash-lite`
+- **Factor 2 — Prompt Scaffolding:** Unconstrained **Baseline** (adapted from Sakana AI's `generate_ideas.py`) vs. **Expert-Scaffolded** (incorporating Ke & Ribeiro's domain-boundary framework, `arXiv:2507.03722`)
+- **Fixed Decoding Configuration:** `temperature = 0.2`, `top_p = 0.95`, `max_output_tokens = 1000` (via the official Google GenAI SDK)
 
 ---
 
-## 3. Repository Structure
-* `data/`
-  * `lexicon_60_terms.json`: 60 canonical ground-truth domain terms with mathematical units, bounds, and citations.
-  * `seeds.txt`: 30 peer-reviewed reference papers establishing ground truth.
-* `docs/`
-  * `codebook.md`: 4-category operational error taxonomy (E1: Hallucination, E2: Drift, E3: Vagueness, E4: Contradiction).
-* `requirements.txt`: Pinned scientific and statistical dependencies.
+## Key Findings
+
+### Terminology Precision & Error Decomposition (Tables 2 & 4)
+
+| Model | Condition | Mean TP | SD | 95% Bootstrap CI | Valid Terms | $E_1$ | $E_2$ | $E_3$ | $E_4$ | Total Errors |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Gemini 3.1 Flash-Lite | Baseline | 0.6605 | 0.0613 | [0.6242, 0.6962] | 53 | 9 | 0 | 17 | 1 | 27 |
+| Gemini 3.1 Flash-Lite | Scaffolded | 0.7919 | 0.0474 | [0.7637, 0.8185] | 115 | 6 | **13** | 12 | 0 | 31 |
+| Gemini 3.5 Flash-Lite | Baseline | 0.8296 | 0.0848 | [0.7803, 0.8809] | 63 | 4 | 5 | 4 | 1 | 14 |
+| Gemini 3.5 Flash-Lite | Scaffolded | **0.9325** | 0.0540 | [0.9014, 0.9648] | **132** | 4 | 3 | **1** | 2 | **10** |
+| **Corpus Total ($N=40$)** | **All Cells** | **0.8036** | **0.1160** | — | **363** | **23** | **21** | **34** | **4** | **82** |
+
+### Core Statistical Results (Table 3)
+- **Type II Two-Way ANOVA:** Highly significant main effects for **Model Architecture** ($F(1,36) = 59.55,\; p = 3.86 \times 10^{-9},\; \eta_p^2 = 0.623$) and **Prompt Scaffolding** ($F(1,36) = 34.09,\; p = 1.14 \times 10^{-6},\; \eta_p^2 = 0.486$), with no significant interaction ($F(1,36) = 0.51,\; p = 0.4811,\; \eta_p^2 = 0.014$).
+- **Non-Parametric Corroboration (One-Sided Mann–Whitney $U$):** Scaffolded vs. Baseline ($U = 317.0,\; p = 7.97 \times 10^{-4},\; r = 0.585$) and Gemini 3.5 vs. 3.1 ($U = 363.5,\; p = 5.00 \times 10^{-6},\; r = 0.818$).
+- **Pre-Adjudication Inter-Annotator Reliability:** Substantial agreement on valid domain term counts ($\kappa_w = 0.6120$); fair-to-moderate agreement on $E_1$ ($\kappa_{\text{bin}} = 0.4301$), $E_2$ ($\kappa_{\text{bin}} = 0.3689$), and $E_3$ ($\kappa_w = 0.4667$); and $90.0\%$ exact agreement ($36/40$) on rare $E_4$ contradictions ($\kappa = -0.0390$, low-prevalence paradox).
+- **The Operational Drift Trade-Off:** Scaffolding more than doubles valid domain terms on both models ($2.17\times$ on Gemini 3.1; $2.10\times$ on Gemini 3.5), but drives a sharp surge in operational misapplication ($E_2: 0 \rightarrow 13$) on Gemini 3.1, whereas Gemini 3.5 absorbs structural constraints cleanly ($\text{TP} = 0.933$, total errors $14 \rightarrow 10$).
 
 ---
 
-## 4. Individual Contributions
-* **Vedant Sanjeev Manjrekar:** Research framing, repository architecture, construction of the 60-term ground-truth lexicon and boundary matrix, implementation of the Sakana AI generation harness.
-* **Project Partner:** Seed paper collection, formalization of the 4-category annotation codebook, pilot calibration, and co-annotation of generated abstracts.
+## Repository Structure
+
+```text
+ai-scientist-cricket-eval/
+├── data/
+│   ├── seeds.txt                         # 30 verified canonical seed papers (10 per pillar)
+│   ├── lexicon_60_terms.json             # 60-term ground-truth domain lexicon (3 pillars × 20 terms)
+│   ├── codebook.md                       # E1–E4 mutually exclusive error annotation codebook
+│   ├── all_40_generations.json           # Verbatim logged API outputs (RUN_01–RUN_40)
+│   ├── blinded_abstracts.json            # Anonymized corpus (ABS_01–ABS_40; random.seed(2026))
+│   ├── unblinding_key.json               # Anonymous ID -> (Model, Condition, Run) mapping
+│   └── adjudicated_master.csv            # Final human-adjudicated term & E1–E4 counts
+├── src/
+│   ├── prompts.py                        # Baseline & Expert-Scaffolded prompt templates
+│   ├── generate_abstracts.py             # Live Google GenAI API generation harness (Table 1)
+│   └── prepare_blinded_dataset.py        # Deterministic blinding & shuffling script
+├── analysis/
+│   ├── compute_kappa.py                  # Pre-adjudication Cohen's kappa IRR audit (Section 4.1)
+│   ├── compute_metrics.py                # ANOVA, 10k bootstrap CIs, Cohen's d, Mann-Whitney U (Tables 2–4)
+│   └── generate_plots.py                 # Generates Figure 1 & Figure 2 PDFs/PNGs
+├── results/
+│   └── figures/
+│       ├── figure1_precision_boxplot.pdf # Figure 1: Terminology Precision across cells
+│       └── figure2_error_distribution.pdf# Figure 2: Stacked E1–E4 error distribution
+├── CONTRIBUTIONS.md                      # Detailed 50/50 author contribution statement
+├── requirements.txt                      # Pinned Python dependencies
+├── LICENSE                               # MIT License
+└── README.md
+```
 
 ---
 
-## 5. Setup & Environment
-Install pinned dependencies:
+## Reproducing the Results
+
+### 1. Environment Setup
 ```bash
+git clone [https://github.com/sanjanamanjrekar3-ops/ai-scientist-cricket-eval.git](https://github.com/sanjanamanjrekar3-ops/ai-scientist-cricket-eval.git)
+cd ai-scientist-cricket-eval
+python -m venv .venv
+# Windows (Git Bash / PowerShell):
+source .venv/Scripts/activate   # or .venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+### 2. Reproduce Statistical Tables & Figures (No API Key Required)
+All paper numbers (Tables 2–4, Section 4.1 IRR) and publication plots (Figures 1–2) can be regenerated directly from the archived data files:
+```bash
+# Pre-adjudication inter-annotator reliability (Section 4.1)
+python analysis/compute_kappa.py
+
+# Cell summary stats, 10,000-resample bootstrap CIs, Type II ANOVA, Mann-Whitney U (Tables 2–4)
+python analysis/compute_metrics.py
+
+# Regenerate Figure 1 and Figure 2 into results/figures/
+python analysis/generate_plots.py
+```
+
+### 3. Re-Run Live API Generation (Optional)
+Re-executing live generation requires a Gemini API key set as an environment variable (never commit `.env` or API keys):
+```bash
+export GEMINI_API_KEY="your_api_key_here"
+python src/generate_abstracts.py
+python src/prepare_blinded_dataset.py
+```
+*Note: Because replicate runs use low-temperature stochastic sampling (`temperature = 0.2`) without server-side deterministic seeding, re-running live generation will yield new text samples while preserving distributional behavior. The exact 40 abstracts analyzed in the paper are preserved verbatim in `data/all_40_generations.json`.*
+
+---
+
+## Citation & Ethical Disclosure
+
+If you build upon this benchmark or lexicon, please cite the accompanying manuscript:
+
+```bibtex
+@misc{manjrekar2026cricket,
+  author = {Manjrekar, Vedant Sanjeev and Shaikh, Omair},
+  title  = {Evaluating Domain Expertise in {AI} Scientist Ideation: A Controlled Factorial Study on Quantitative Cricket Kinematics},
+  year   = {2026},
+  note   = {YC5003 Assessment 2, University of Aberdeen, Mumbai Campus}
+}
+```
+
+All outputs analyzed in this repository are synthetic API-generated scientific abstracts containing no human-subject data or proprietary tracking feeds. See the **Ethical Considerations** section of the manuscript and [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) for full AI-transparency and authorship disclosures.
