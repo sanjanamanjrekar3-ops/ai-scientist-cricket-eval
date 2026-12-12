@@ -51,7 +51,7 @@ ai-scientist-cricket-eval/
 ├── data/
 │   ├── annotations/
 │   │   ├── annotations_combined.csv             # Pre-adjudication dual passes & adjudicated counts
-│   │   ├── blinded_abstracts_for_raters.json    # Anonymized corpus (ABS_01–ABS_40) for blinded scoring
+│   │   ├── blinded_abstracts_for_raters.csv    # Anonymized corpus (ABS_01–ABS_40) for blinded scoring
 │   │   ├── blinded_abstracts_template.csv       # Blank rater scoring template
 │   │   └── unblinding_key.json                  # Anonymous ID -> (Model, Condition, Run) mapping
 │   ├── lexicon_60_terms.json                    # 60-term ground-truth lexicon (3 pillars × 20 terms)
