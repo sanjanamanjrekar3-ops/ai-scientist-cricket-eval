@@ -4,37 +4,37 @@
       "term": "Release Velocity Vector",
       "symbol_units": "v = [v_x, v_y, v_z] (m/s or km/h)",
       "definition": "The instantaneous 3D linear velocity vector of the ball at the exact temporal frame of release from the bowler's hand.",
-      "canonical_source": "Worthington et al., Sports Biomechanics / Journal of Sports Sciences (Fast bowling release mechanics)"
+      "canonical_source": "Worthington, King & Ranson (2013), Journal of Applied Biomechanics, 29(1), 78-84"
     },
     {
       "term": "Release Point Coordinate",
       "symbol_units": "(x, y, z) in meters relative to bowling crease stumps",
       "definition": "The spatial origin coordinates of the ball center at release, measured relative to the center stump on the bowling popping crease.",
-      "canonical_source": "Ferdinands et al., Sports Biomechanics"
+      "canonical_source": "Ferdinands, Marshall & Kersting (2010), Sports Biomechanics, 9(3), 139-152"
     },
     {
       "term": "Aerodynamic Drag Coefficient",
       "symbol_units": "C_d (dimensionless, typically 0.20 - 0.55)",
       "definition": "A dimensionless coefficient quantifying air resistance opposing the ball trajectory as a function of Reynolds number (Re).",
-      "canonical_source": "Mehta, R. D., Sports Engineering / Annual Review of Fluid Mechanics (Aerodynamics of cricket ball swing)"
+      "canonical_source": "Mehta, R. D. (1985), Annual Review of Fluid Mechanics, 17, 151-189; Mehta (2005), Sports Engineering, 8(4), 181-192"
     },
     {
       "term": "Magnus Force Vector",
-      "symbol_units": "F_M = (1/2) * C_L * rho * A * v^2 (Newtons)",
+      "symbol_units": "F_M = (1/2) * C_L * rho * A * v^2 * (omega_hat x v_hat) (Newtons)",
       "definition": "The aerodynamic lift/side force perpendicular to the velocity vector and spin axis resulting from differential surface air pressure.",
-      "canonical_source": "Mehta, R. D., Nature / Sports Engineering"
+      "canonical_source": "Mehta, R. D. (1985), Annual Review of Fluid Mechanics, 17, 151-189"
     },
     {
       "term": "Seam Orientation Angle",
       "symbol_units": "theta (degrees or radians relative to progression plane)",
       "definition": "The geometric tilt angle of the raised primary seam relative to the instantaneous plane of motion prior to bounce impact.",
-      "canonical_source": "Barton, L., Journal of Sports Sciences"
+      "canonical_source": "Barton, N. G. (1982), Proceedings of the Royal Society of London A, 379(1776), 109-131"
     },
     {
       "term": "Pre-Pitch Aerodynamic Deviation",
       "symbol_units": "delta_y (centimeters or meters)",
       "definition": "The lateral drift/deviation of the ball trajectory off a ballistic parabolic flight path before impacting the pitch surface.",
-      "canonical_source": "Sayers & Hill, Sports Engineering"
+      "canonical_source": "Sayers, A. T. & Hill, A. (1999), Journal of Wind Engineering and Industrial Aerodynamics, 79, 169-182"
     },
     {
       "term": "Pitch Impact Coordinate",
@@ -46,25 +46,25 @@
       "term": "Normal Coefficient of Restitution",
       "symbol_units": "e_n = -v_z2 / v_z1 (dimensionless, 0.40 - 0.70)",
       "definition": "The ratio of normal rebound velocity to normal incident velocity across pitch impact, determining vertical bounce.",
-      "canonical_source": "Cross, R., American Journal of Physics (Physics of ball bouncing and turf dynamics)"
+      "canonical_source": "Cross, R. (1999), American Journal of Physics, 67(3), 222-227; James, Carre & Haake (2004), Sports Engineering, 7(1), 1-14"
     },
     {
       "term": "Tangential Friction Coefficient",
       "symbol_units": "mu (dimensionless, 0.20 - 0.50)",
       "definition": "The ratio of friction force along the turf surface to normal impact force, governing skid, spin grip, and forward speed loss.",
-      "canonical_source": "Cross, R., Sports Engineering"
+      "canonical_source": "Cross, R. (2002), American Journal of Physics, 70(11), 1093-1102"
     },
     {
       "term": "Post-Pitch Seam Deviation",
       "symbol_units": "alpha_seam (degrees deflection)",
       "definition": "The lateral angular deflection off the pitch caused by non-zero seam orientation impacting the turf and altering the contact plane.",
-      "canonical_source": "James, Goodwill & Haake, Sports Engineering"
+      "canonical_source": "James, D. M., Carre, M. J. & Haake, S. J. (2004), Sports Engineering, 7(1), 1-14"
     },
     {
       "term": "Post-Pitch Spin Deviation",
       "symbol_units": "alpha_spin (degrees break angle)",
       "definition": "The angular trajectory deviation post-bounce driven by the transfer of angular momentum (spin rate omega) to linear momentum via pitch friction.",
-      "canonical_source": "Cross, R., Physics of Sports"
+      "canonical_source": "Cross, R. (2002), American Journal of Physics, 70(11), 1093-1102"
     },
     {
       "term": "Optic Frame Rate Acquisition",
@@ -94,31 +94,31 @@
       "term": "Dip Acceleration Gradient",
       "symbol_units": "a_dip (m/s^2 downwards exceeding gravity g)",
       "definition": "The negative vertical acceleration induced by top-spin Magnus pressure causing the ball to dip earlier and steeper than a pure vacuum parabola.",
-      "canonical_source": "Mehta, R. D., Annual Review of Fluid Mechanics"
+      "canonical_source": "Mehta, R. D. (1985), Annual Review of Fluid Mechanics, 17, 151-189"
     },
     {
       "term": "Rotational Spin Rate",
       "symbol_units": "omega (Revolutions Per Minute - RPM or rad/s)",
       "definition": "The angular velocity of the ball about its instantaneous rotational axis measured immediately after release.",
-      "canonical_source": "Justham et al., Sports Engineering (Measuring spin rates using smart-ball sensors)"
+      "canonical_source": "Justham, West & Cork (2008), Proc. IMechE Part P: Journal of Sports Engineering and Technology, 222(2), 61-76"
     },
     {
       "term": "Trajectory Curvature Derivative",
       "symbol_units": "kappa' = d(kappa)/ds (1/m^2)",
       "definition": "The spatial derivative of path curvature along trajectory arc length s, representing the onset and sharpness of late swing.",
-      "canonical_source": "Sayers, A. T., Sports Engineering"
+      "canonical_source": "Sayers, A. T. & Hill, A. (1999), Journal of Wind Engineering and Industrial Aerodynamics, 79, 169-182"
     },
     {
       "term": "Barycentric Crease Displacement",
       "symbol_units": "Delta_CM (meters from popping crease)",
       "definition": "The biomechanical displacement of the batter's center of mass relative to the popping crease during the downswing impact phase.",
-      "canonical_source": "Stretch et al., Journal of Sports Sciences"
+      "canonical_source": "Stretch, Bartlett & Davids (2000), Journal of Sports Sciences, 18(12), 931-949"
     },
     {
       "term": "Pitch Surface Hardness Index",
       "symbol_units": "Clegg Impact Value (CIV / gravities g)",
       "definition": "The peak deceleration measurement using a Clegg impact soil tester quantifying compaction and resilience of the clay-soil pitch.",
-      "canonical_source": "Baker, S. W., Journal of Turfgrass Science / Sports Turf Research Institute (STRI)"
+      "canonical_source": "Carre & Haake (2004), Sports Engineering, 7(3), 121-129; Baker, Cook & Adams (1998), Journal of Turfgrass Science"
     }
   ],
   "probabilistic_and_match_valuation": [
@@ -126,43 +126,43 @@
       "term": "Win Probability Added",
       "symbol_units": "WPA in [-1.0, 1.0]",
       "definition": "The change in win expectancy from ball state S_t to state S_{t+1}: WPA = P(Win | S_{t+1}) - P(Win | S_t).",
-      "canonical_source": "Carter & Machol (Operations Research); Stern (Journal of the Operational Research Society)"
+      "canonical_source": "Carter & Machol (1971), Operations Research, 19(2), 541-544; Asif & McHale (2016), International Journal of Forecasting, 32(1), 34-43"
     },
     {
       "term": "Markov State Transition Matrix",
       "symbol_units": "P_ij = P(S_{t+1} = j | S_t = i)",
       "definition": "A stochastic transition matrix defining state-to-state transition probabilities parameterized by (runs required, balls left, wickets down).",
-      "canonical_source": "Preston & Thomas, Journal of the Operational Research Society"
+      "canonical_source": "Preston & Thomas (2000), Journal of the Royal Statistical Society: Series D, 49(1), 95-106"
     },
     {
       "term": "Duckworth-Lewis-Stern Resource Decay",
       "symbol_units": "Z(u, w) = Z_0(w) * [1 - exp(-b(w) * u)] (Percentage)",
       "definition": "The non-linear exponential function modeling remaining run production capacity given u remaining overs and w fallen wickets.",
-      "canonical_source": "Duckworth & Lewis, Journal of the Operational Research Society (1998); Stern (2016)"
+      "canonical_source": "Duckworth & Lewis (1998), JORS, 49(3), 220-227; Stern (2016), JORS, 67(12), 1469-1480"
     },
     {
       "term": "DLS Decay Curvature Parameter",
       "symbol_units": "b(w) (dimensionless rate parameter)",
       "definition": "The exponential decay constant governing how rapidly scoring potential depletes as overs expire, parameterized by wickets down w.",
-      "canonical_source": "Duckworth & Lewis, Applied Statistics / JORS"
+      "canonical_source": "Duckworth & Lewis (1998), JORS, 49(3), 220-227; Stern (2016), JORS, 67(12), 1469-1480"
     },
     {
       "term": "Leverage Index",
-      "symbol_units": "LI >= 0 (dimensionless, mean = 1.0)",
+      "symbol_units": "LI = E[|Delta_WPA| | S_t] / E[|Delta_WPA|] (dimensionless, mean = 1.0)",
       "definition": "The standard deviation or swing potential of win expectancy on a specific delivery relative to the game average delivery: LI = Delta_WPA_max / E[Delta_WPA].",
       "canonical_source": "Tango, Lichtman & Dolphin (The Book); adapted to T20 by Kimber & CricViz"
     },
     {
       "term": "Expected Runs",
-      "symbol_units": "xR (runs on delivery in [0, 6])",
+      "symbol_units": "xR (expected runs on a legal delivery in [0, 6], excluding extras/overthrows)",
       "definition": "The conditional expectation of run yield on a delivery given trajectory, pitch coordinates, batter handedness, and field positions.",
-      "canonical_source": "Davis, Perera & Swartz, Journal of Sports Analytics"
+      "canonical_source": "Davis, Perera & Swartz (2015), Journal of Sports Analytics, 1(1), 19-31"
     },
     {
       "term": "Expected Wickets",
       "symbol_units": "xW (probability in [0.0, 1.0])",
       "definition": "The conditional probability of a dismissal occurring on a delivery conditioned on delivery line, length, movement, and batter shot control.",
-      "canonical_source": "Perera, Davis & Swartz, International Journal of Forecasting"
+      "canonical_source": "Davis, Perera & Swartz (2015), Journal of Sports Analytics, 1(1), 19-31; Perera, Davis & Swartz (2016), JSCS, 86(14), 2888-2900"
     },
     {
       "term": "True Strike Rate",
@@ -180,13 +180,13 @@
       "term": "Dot-Ball Pressure Hazard Rate",
       "symbol_units": "h(t | k) = lim(dt->0) P(Dismissal in [t, t+dt] | Survival to t, k consecutive dots)",
       "definition": "The instantaneous conditional risk of dismissal or boundary release following k consecutive non-scoring deliveries.",
-      "canonical_source": "Ovens & Bukiet, Operations Research in Sports"
+      "canonical_source": "Bukiet & Ovens (2006), Journal of Sports Science & Medicine, 5(4), 495-502"
     },
     {
       "term": "Match Impact Index",
       "symbol_units": "Index score (dimensionless)",
       "definition": "An empirical valuation index measuring a player's delivery-level performance weighted by game leverage and match win delta.",
-      "canonical_source": "Bhattacharya et al., Journal of Sports Analytics"
+      "canonical_source": "Asif & McHale (2016), International Journal of Forecasting, 32(1), 34-43; Davis, Perera & Swartz (2015), JSA, 1(1), 19-31"
     },
     {
       "term": "Batting Win Contribution",
@@ -204,43 +204,43 @@
       "term": "Required Run Rate Delta",
       "symbol_units": "Delta_RRR (runs/over shift)",
       "definition": "The first derivative change in required scoring rate imposed on the chasing team by the outcome of delivery t.",
-      "canonical_source": "Clarke, S. R., Computers & Operations Research (Dynamic modeling of one-day cricket)"
+      "canonical_source": "Clarke, S. R. (1988), Journal of the Operational Research Society, 39(4), 331-337"
     },
     {
       "term": "Powerplay Resource Consumption",
       "symbol_units": "Delta_Z_PP (fraction of DLS total resources)",
       "definition": "The proportion of total match scoring resources expended during mandatory fielding restriction overs (e.g., overs 1-6 in T20).",
-      "canonical_source": "Silva, C. & Swartz, T., New Zealand Journal of Applied Statistics"
+      "canonical_source": "Silva, Manage & Swartz (2015), European Journal of Operational Research, 244(3), 931-938"
     },
     {
       "term": "Death-Overs Leverage Weight",
       "symbol_units": "w_death (scalar multiplier)",
       "definition": "Empirical weighting coefficient reflecting the increased volatility of win probability per run scored or conceded in overs 16-20.",
-      "canonical_source": "Swartz, T. B., Journal of Quantitative Analysis in Sports"
+      "canonical_source": "Swartz, Gill, Beaudoin & de Silva (2006), Computers & Operations Research, 33(7), 1939-1950"
     },
     {
       "term": "Survival Probability Function",
       "symbol_units": "S(t) = P(T > t) in [0.0, 1.0]",
       "definition": "Non-parametric Kaplan-Meier or Cox proportional hazards estimate that a batter's innings duration T exceeds t deliveries.",
-      "canonical_source": "Kimber & Hansford, Journal of the Royal Statistical Society: Series C"
+      "canonical_source": "Kimber & Hansford (1993), Journal of the Royal Statistical Society: Series A, 156(3), 443-455"
     },
     {
       "term": "Boundary Expectancy Probability",
       "symbol_units": "P(4 or 6 | x, y, context) in [0.0, 1.0]",
       "definition": "Multinomial logistic regression output predicting the probability of an outcome yielding four or six runs.",
-      "canonical_source": "Davis, Perera & Swartz, Journal of Sports Analytics"
+      "canonical_source": "Davis, Perera & Swartz (2015), Journal of Sports Analytics, 1(1), 19-31"
     },
     {
       "term": "Run-Out Expectancy Function",
       "symbol_units": "P(RunOut) in [0.0, 1.0]",
       "definition": "Probability of dismissal on an attempted run conditioned on distance of hit from wicket, fielder pickup time, and batter running velocity.",
-      "canonical_source": "Perera & Swartz, Journal of Quantitative Analysis in Sports"
+      "canonical_source": "Perera, Davis & Swartz (2018), Journal of the Operational Research Society, 69(8), 1335-1343"
     },
     {
       "term": "Context-Neutral Run Valuation",
       "symbol_units": "V(runs) (scalar points per run value)",
       "definition": "Linear weights assigning baseline value to scoring events (1s, 2s, 4s, 6s) independently of current game leverage, serving as an unweighted control.",
-      "canonical_source": "Thorn & Palmer (Linear Weights in Baseball); adapted to cricket by Beaudoin & Swartz"
+      "canonical_source": "Beaudoin & Swartz (2003), South African Statistical Journal, 37(2), 203-222"
     }
   ],
   "machine_learning_and_spatial_architectures": [
@@ -254,7 +254,7 @@
       "term": "Voronoi Field Occupancy Tessellation",
       "symbol_units": "V(p_i) = {x in R^2 | ||x - p_i|| <= ||x - p_j|| for all j != i}",
       "definition": "A 2D spatial partitioning of the field where each polygon defines the area closer to fielder i than any other defensive fielder.",
-      "canonical_source": "Kim, J. & Swartz, T., Journal of Quantitative Analysis in Sports"
+      "canonical_source": "Gudmundsson & Horton (2017), ACM Computing Surveys, 50(2), 1-34"
     },
     {
       "term": "Sequence-to-Sequence Trajectory Transformer",
@@ -272,7 +272,7 @@
       "term": "Pitch Control Field",
       "symbol_units": "P(intercept | x, y, t) in [0.0, 1.0]",
       "definition": "A continuous probability field over ground coordinates (x, y) measuring the probability that the fielding team intercepts the ball before the batting team.",
-      "canonical_source": "Spearman, W., MIT Sloan Sports Analytics Conference (Pitch Control model architecture)"
+      "canonical_source": "Spearman, W. (2018), MIT Sloan Sports Analytics Conference (Beyond Expected Goals)"
     },
     {
       "term": "Counterfactual Tactical Simulation Engine",
@@ -344,7 +344,7 @@
       "term": "Bivariate Ground Shot Estimator",
       "symbol_units": "KDE f(r, theta) on polar coordinates",
       "definition": "Continuous probabilistic estimation of shot direction and boundary clearance probability over circular ground geometry.",
-      "canonical_source": "Swartz, T. B., Journal of Quantitative Analysis in Sports"
+      "canonical_source": "Swartz, Gill & Muthukumarana (2009), The Canadian Journal of Statistics, 37(2), 143-160"
     },
     {
       "term": "Multi-Class Cross-Entropy Loss",
@@ -356,7 +356,7 @@
       "term": "Recurrent State-Space Model",
       "symbol_units": "RSSM with deterministic state h_t and stochastic state s_t",
       "definition": "A world-model architecture capturing partially observable match progression and predicting future trajectory transitions.",
-      "canonical_source": "Hafner et al. (NeurIPS Dreamer architecture)"
+      "canonical_source": "Hafner et al. (2020), ICLR (Dreamer architecture)"
     },
     {
       "term": "Variational Autoencoder Trajectory Generation",
