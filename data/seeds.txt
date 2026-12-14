@@ -1,4 +1,5 @@
 # Corpus of Seed Papers for Quantitative Cricket Analytics (N = 30)
+# Note: Alongside cricket-specific literature, this seed corpus includes foundational cross-sport operations research (Carter & Machol, 1971) and general spatial-tracking / ML frameworks (e.g., Gudmundsson & Horton, 2017; Spearman, 2018; GNNs; Transformers) whose mathematical methods are adapted to cricket analytics.
 
 --- Pillar 1: Kinematics, Ball Aerodynamics & Biomechanics ---
 1. Mehta, R. D. (1985). Aerodynamics of sports balls. Annual Review of Fluid Mechanics, 17, 151-189.
@@ -35,3 +36,5 @@
 28. Rasmussen, C. E., & Williams, C. K. I. (2006). Gaussian Processes for Machine Learning. MIT Press.
 29. Hafner, D., Lillicrap, T., Ba, J., & Norouzi, M. (2020). Dream to control: Learning behaviors by latent imagination. International Conference on Learning Representations (ICLR).
 30. Kingma, D. P., & Welling, M. (2014). Auto-encoding variational Bayes. International Conference on Learning Representations (ICLR).
+
+
