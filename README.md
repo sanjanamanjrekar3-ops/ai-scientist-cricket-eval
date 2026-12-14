@@ -83,17 +83,20 @@ ai-scientist-cricket-eval/
 
 ## Reproducing the Results
 
+Run all commands below from the root `ai-scientist-cricket-eval/` directory.
+
 ### 1. Environment Setup
 ```bash
 git clone [https://github.com/sanjanamanjrekar3-ops/ai-scientist-cricket-eval.git](https://github.com/sanjanamanjrekar3-ops/ai-scientist-cricket-eval.git)
 cd ai-scientist-cricket-eval
 python -m venv .venv
-# Windows (Git Bash / PowerShell):
-source .venv/Scripts/activate   # or .venv\Scripts\Activate.ps1
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Windows (Git Bash):
+# source .venv/Scripts/activate
 # macOS / Linux:
 # source .venv/bin/activate
 pip install -r requirements.txt
-```
 
 ### 2. Reproduce Statistical Reports & Figures (No API Key Required)
 All paper numbers (`results/kappa_report.txt`, `results/statistical_report.txt`, Tables 2–4) and publication plots (`results/figures/`, Figures 1–2) can be regenerated directly from the archived datasets:
