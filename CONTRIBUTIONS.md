@@ -53,5 +53,5 @@ Both authors contributed **equally (50% / 50%)** to the conceptualization, exper
 
 In accordance with course AI-transparency requirements:
 1. **`gemini-3.1-flash-lite` and `gemini-3.5-flash-lite`** served strictly as the experimental systems under evaluation.
-2. **Generative AI assistants (Gemini and Claude)** assisted with Python script scaffolding, initial blinded pass coding against our human-authored 60-term lexicon and $E_1$–$E_4$ rubric, and LaTeX formatting.
+2. **Generative AI assistants Gemini  assisted with Python script scaffolding, initial blinded pass coding against our human-authored 60-term lexicon and $E_1$–$E_4$ rubric, and LaTeX formatting.
 3. **Both student authors** designed the experimental protocol, independently verified all 40 adjudicated records, bibliographic citations, and statistical outputs, and accept full joint responsibility for all scientific claims in the manuscript and repository.
